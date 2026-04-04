@@ -1,0 +1,68 @@
+.portal-welcome {
+  margin: 0;
+  border-left: 1px solid var(--block-border);
+  padding: 0 0 0 18px;
+  background: transparent;
+  color: var(--text-p2);
+  line-height: 1.9;
+}
+
+.portal-welcome p {
+  margin: 0;
+}
+
+.portal-sign {
+  margin-top: 0.8rem;
+  text-align: right;
+  color: var(--text-p3);
+}
+
+.l_left .widget-wrapper.linklist .widget-body {
+  background: transparent;
+  padding: 0;
+}
+
+.l_left .widget-wrapper.linklist .linklist {
+  gap: 12px 16px;
+}
+
+.l_left .widget-wrapper.linklist .link {
+  min-height: 54px;
+  border-radius: 18px;
+  color: var(--text-p1);
+  font-size: 1.1rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: blur(16px) saturate(145%);
+  transition: box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.l_left .widget-wrapper.linklist .link span {
+  padding: 0 8px;
+}
+
+.l_left .widget-wrapper.linklist .link.active {
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 10px 24px rgba(176, 139, 114, 0.16);
+}
+
+.l_left .widget-wrapper.linklist .link:hover {
+  background: rgba(255, 255, 255, 0.34);
+}
+
+.widget-wrapper.markdown .widget-body:has(.portal-welcome) {
+  background: transparent;
+}
+
+@media screen and (max-width: 667px) {
+  .l_left .widget-wrapper.linklist .linklist {
+    gap: 10px 12px;
+  }
+
+  .l_left .widget-wrapper.linklist .link {
+    min-height: 48px;
+    font-size: 1rem;
+  }
+}

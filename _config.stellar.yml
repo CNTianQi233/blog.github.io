@@ -1,0 +1,123 @@
+######## Stellar Theme - Claude.ai Minimal Style ########
+
+# 极简样式
+style:
+  prefers_theme: light
+  smooth_scroll: true
+  font-size:
+    root: 16px
+    body: 1.0625rem
+    code: 85%
+    codeblock: 0.8125rem
+  font-family:
+    body: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif'
+    code: '"SF Mono", "Fira Code", Menlo, Monaco, Consolas, monospace'
+    codeblock: '"SF Mono", "Fira Code", Menlo, Monaco, Consolas, monospace'
+  text-align: left
+  border-radius:
+    card-l: 16px
+    card: 12px
+    card-s: 8px
+    bar: 6px
+    image-l: 12px
+    image: 8px
+    image-s: 6px
+  color:
+    theme: '#D97757'
+    accent: '#D97757'
+    link: '#D97757'
+  animated_avatar:
+    animate: auto
+    background: https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/avatar/round/rainbow64@3x.webp
+  codeblock:
+    scrollbar: 4px
+    highlightjs_theme: https://gcore.jsdelivr.net/gh/highlightjs/cdn-release@11.9/build/styles/atom-one-dark.min.css
+  loading:
+    loading: 正在加载
+    error: 加载失败，请稍后重试。
+  site:
+    background-image: url(/images/bg.jpg)
+    blur-px: 10px
+    blur-bg: var(--bg-a75)
+    blur-sat: 300%
+
+# Logo
+logo:
+  avatar: '[{config.avatar}](/about/)'
+  title: '[{config.title}](/)'
+  subtitle: '{config.subtitle}'
+
+# 导航
+menubar:
+  columns: 4
+  items:
+    - id: post
+      theme: '#D97757'
+      icon: lucide:file-text
+      title: 博客
+      url: /
+    - id: wiki
+      theme: '#6B5BA3'
+      icon: lucide:notebook
+      title: 文档
+      url: /wiki/
+    - id: explore
+      theme: '#3B82C4'
+      icon: lucide:compass
+      title: 探索
+      url: /explore/
+    - id: social
+      theme: '#D97757'
+      icon: lucide:message-circle
+      title: 社交
+      url: /friends/
+
+# 站点结构
+site_tree:
+  home:
+    leftbar: welcome, recent
+    rightbar:
+  index_blog:
+    base_dir: blog
+    menu_id: post
+    leftbar: welcome, recent
+    rightbar:
+  post:
+    menu_id: post
+    leftbar: related, recent
+    rightbar: ghrepo, toc
+
+# 文章
+article:
+  type: tech
+  auto_excerpt: 200
+  license: '本文采用 [署名-非商业性使用-相同方式共享 4.0 国际](https://creativecommons.org/licenses/by-nc-sa/4.0/) 许可协议，转载请注明出处。'
+
+# 搜索
+search:
+  service: local_search
+  local_search:
+    field: all
+    path: /search.json
+    content: true
+
+# 评论
+comments:
+  service:
+
+# 页脚
+footer:
+  content: |
+    Powered by [Hexo](https://hexo.io/) & [Stellar](https://xaoxuu.com/wiki/stellar/)
+
+# Tag Plugins
+tag_plugins:
+  note:
+    default_color: ''
+    border: true
+  checkbox:
+    interactive: false
+  image:
+    fancybox: true
+  copy:
+    toast: 已复制

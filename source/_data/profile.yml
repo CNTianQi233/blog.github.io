@@ -1,0 +1,139 @@
+# 这个文件是个人资料的唯一配置入口。
+# 标题、作者、GitHub、About 页面、页脚联系信息都会从这里生成。
+site:
+  # 浏览器标题、首页主标题。
+  title: TianQi之家
+  # 标题下方的副标题，可为空。
+  subtitle: 由幻想乡CDN提供技术支持
+  # SEO 描述、首页和分享卡片说明。
+  description: 一个普普通通的人，普普通通的站点
+  # 关键词列表，生成时会合并到 meta keywords。
+  keywords:
+    - Blog
+    - Notes
+    - Tech
+  # 站点语言，例如 zh-CN / en / ja。
+  language: zh-CN
+  # 全站默认头像，也是 author/关于页的后备头像。
+  avatar: /images/avatar.png
+
+# 作者卡片信息：用于左侧 author 卡片、/author/<id>/ 页面和 About 页默认文案。
+# id 会用于生成作者页路径，例如 author/blog-author/index.html。
+author:
+  # 作者唯一 ID，用于生成 /author/<id>/ 页面路径。
+  id: tianqi
+  # 对外显示的名字。
+  name: TianQi233
+  # 昵称 / 别名，用在 About 页面文案里。
+  alias: TianQi
+  # 左侧 author 卡片的一句话简介。
+  bio: 东方 Project 爱好者。折腾游戏移植与汉化、自建基础设施。
+  # About 页顶部补充说明，也适合写座右铭。
+  tagline: 为什么会这样呢
+
+# GitHub 信息：username 用于 ghuser 卡片，site_repo 用于 About 页右侧仓库卡片和页脚源码链接。
+# 如果你不想显示 GitHub 卡片，可以把 username 留空。
+github:
+  # GitHub 用户名，用于 ghuser 卡片抓取 followers / repos 等数据。
+  username: CNTianQi233
+  # GitHub 主页完整链接。
+  profile_url: https://github.com/CNTianQi233
+  # 站点源码仓库，格式必须是 owner/repo。
+  site_repo: ''
+
+# 联系方式：会被 About 页面和页脚模板引用。
+# 不想展示的字段可以留空。
+contact:
+  # 联系邮箱，会显示在 About 页面和页脚。
+  email: tianqi233out@outlook.com
+  # Discord 文本信息，不会自动变成链接。
+  discord: ''
+  # QQ 文本信息，不会自动变成链接。
+  qq: '2732855512'
+
+# 左侧菜单：每一项都会进入 Stellar 的 menubar。
+# icon 必须是主题里可识别的图标 key；url 可以写相对路径，也可以用 {github.profile_url} 这类占位符。
+menu:
+  # id 是菜单标识；博客首页通常用 post。
+  - id: post
+    # 当前菜单项的强调色。
+    theme: '#D97757'
+    # 图标 key，必须能被主题识别。
+    icon: lucide:file-text
+    # 菜单显示文字。
+    title: 博客
+    # 跳转地址；支持相对路径和占位符。
+    url: /
+  # About 页面建议使用 about，便于菜单高亮。
+  - id: about
+    theme: '#3B82C4'
+    icon: lucide:user-round
+    title: 关于
+    url: /about/
+  # 归档页入口。
+  - id: archives
+    theme: '#6B5BA3'
+    icon: lucide:archive
+    title: 归档
+    url: /archives/
+
+# 左侧导航型侧栏：
+# - columns 控制一行几列
+# - items 是文字入口列表，推荐放站内主要页面
+# - title 是显示文本，url 支持相对路径和占位符
+sidebar_nav:
+  # 参考 sheepyuhang.top 的布局，通常使用 2 列。
+  columns: 2
+  items:
+    # 首页入口。
+    - title: 首页
+      url: /
+    # About 页面入口。
+    - title: 关于
+      url: /about/
+    # 分类页入口。
+    - title: 分类
+      url: /categories/
+    # 标签页入口。
+    - title: 标签
+      url: /tags/
+    # 笔记页入口。
+    - title: 笔记
+      url: /notebooks/
+    # 归档页入口。
+    - title: 归档
+      url: /archives/
+
+# 页脚信息：
+# - source_repo_url / source_repo_label 用于“源码仓库”链接
+# - social 会显示在左侧底部图标区
+# - content_template 是页脚正文，支持 {author.name} / {contact.email} / {year} 等占位符
+footer:
+  # 页脚“源码仓库”链接地址。
+  source_repo_url: ''
+  # 页脚“源码仓库”显示文字。
+  source_repo_label: ''
+  social:
+    # 左下角社交图标：GitHub。
+    github:
+      # 图标 key。
+      icon: github:logo
+      # 鼠标悬停提示文字。
+      title: GitHub
+      # 点击跳转地址。
+      url: '{github.profile_url}'
+    # 左下角社交图标：邮箱。
+    email:
+      icon: share:email
+      title: 电子邮箱
+      url: 'mailto:{contact.email}'
+  # 页脚正文模板，支持 Markdown 和占位符。
+  # 常用占位符：{year} {author.name} {contact.email} {footer.source_repo_url}
+  content_template: |
+    © 2024 - {year} [{author.name}](/about/)
+    Powered by [Hexo](https://hexo.io/) & [Stellar](https://xaoxuu.com/wiki/stellar/)
+    本站所有文章除特别声明外，均采用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) 许可协议，转载请注明出处。
+    联系我：[{contact.email}](mailto:{contact.email})
+
+# About 页面正文已改为独立文件维护：source/about/index.md
+# 你后面直接编辑 Markdown 正文即可，不需要再在这个配置文件里写 About 内容。

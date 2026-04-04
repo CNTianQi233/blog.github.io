@@ -1,0 +1,138 @@
+.about-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin: 1.5rem 0;
+}
+
+.about-card {
+  position: relative;
+  overflow: hidden;
+  padding: 18px 20px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 18px 40px rgba(176, 139, 114, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.48);
+  backdrop-filter: blur(18px) saturate(145%);
+}
+
+.about-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.42), rgba(255, 244, 236, 0.18));
+  pointer-events: none;
+}
+
+.about-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.about-card h3,
+.about-card p {
+  margin: 0;
+}
+
+.about-card .eyebrow {
+  margin-bottom: 0.45rem;
+  color: var(--text-p3);
+  font-size: 0.84rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.about-card .desc {
+  margin-top: 0.5rem;
+  color: var(--text-p2);
+  line-height: 1.75;
+}
+
+.music-card {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.music-card .cover {
+  width: 72px;
+  height: 72px;
+  border-radius: 18px;
+  object-fit: cover;
+  flex-shrink: 0;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
+}
+
+.music-card .content {
+  min-width: 0;
+  flex: 1;
+}
+
+.music-card .title {
+  color: var(--text-p1);
+  font-size: 1.04rem;
+  font-weight: 600;
+}
+
+.music-card .artist {
+  margin-top: 0.28rem;
+  color: var(--text-p3);
+  font-size: 0.92rem;
+}
+
+.music-card .actions {
+  margin-top: 0.85rem;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.music-card .actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.82);
+  color: var(--text-p1);
+  box-shadow: 0 8px 20px rgba(176, 139, 114, 0.12);
+}
+
+.music-card .actions a:hover {
+  background: rgba(255, 255, 255, 0.96);
+}
+
+.about-embed {
+  margin: 1rem 0 1.5rem;
+  padding: 12px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.66);
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  box-shadow: 0 14px 30px rgba(176, 139, 114, 0.1);
+  backdrop-filter: blur(16px) saturate(145%);
+}
+
+.about-embed iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: 14px;
+}
+
+@media screen and (max-width: 667px) {
+  .about-card {
+    padding: 16px;
+    border-radius: 18px;
+  }
+
+  .music-card {
+    align-items: flex-start;
+  }
+
+  .music-card .cover {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+  }
+}

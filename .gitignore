@@ -6,3 +6,8 @@ node_modules/
 public/
 .deploy*/
 _multiconfig.yml
+.claude/
+.codemap/
+.vscode/
+_debug_page.html
+public_preview.html

@@ -134,6 +134,7 @@ footer:
     Powered by [Hexo](https://hexo.io/) & [Stellar](https://xaoxuu.com/wiki/stellar/)
     本站所有文章除特别声明外，均采用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) 许可协议，转载请注明出处。
     联系我：[{contact.email}](mailto:{contact.email})
+    幻想乡ICP备26w14a
 
 # About 页面正文已改为独立文件维护：source/about/index.md
 # 你后面直接编辑 Markdown 正文即可，不需要再在这个配置文件里写 About 内容。

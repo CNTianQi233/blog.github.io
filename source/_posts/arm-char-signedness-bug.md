@@ -11,6 +11,7 @@ tags:
   - 东方红魔乡
   - 跨平台
 ---
+# 一个 `char` 的符号性差异导致的安卓端无限续命 Bug
 
 ## 引言
 
@@ -30,9 +31,9 @@ tags:
 
 在 Windows 桌面端，完全相同的代码表现正常——最后一条命死亡后，续关界面正确弹出。
 
-## 背景知识：分数续命（Score Extend）
+## 背景知识：分数奖残
 
-在东方系列中，"分数续命"是一个经典机制——当玩家累计分数达到特定阈值时，会自动获得 1 条额外生命（即 1UP/Extend）。在红魔乡中，阈值如下：
+在东方系列中，"分数奖残"是一个经典机制——当玩家累计分数达到特定阈值时，会自动获得 1 条额外生命（即 1UP/Extend）。在红魔乡中，阈值如下：
 
 | 第几次续命 | 分数阈值 |
 |-----------|----------|
@@ -42,11 +43,11 @@ tags:
 | 第 4 次 | 6,000 万 |
 | 第 5 次 | 19 亿 |
 
-代码中用 `extraLives` 变量（`i8` 类型）作为索引，跟踪玩家已经获得了几次分数续命，并在每帧将 `guiScore` 与 `g_ExtraLivesScores[extraLives]` 比较。当最后一条命死亡时，`extraLives` 被设为 `255`（作为有符号数等于 `-1`），使得 `extraLives >= 0` 为 false，从而阻止死亡期间触发分数续命。
+代码中用 `extraLives` 变量（`i8` 类型）作为索引，跟踪玩家已经获得了几次分数奖残，并在每帧将 `guiScore` 与 `g_ExtraLivesScores[extraLives]` 比较。当最后一条命死亡时，`extraLives` 被设为 `255`（作为有符号数等于 `-1`），使得 `extraLives >= 0` 为 false，从而阻止死亡期间触发分数奖残。
 
 ## 调查
 
-### 第一轮排查：输入系统
+### 第一关：输入系统
 
 最初怀疑是安卓触屏输入导致续关菜单被自动确认。详细审查了：
 
@@ -57,13 +58,13 @@ tags:
 
 结论：输入系统有完善的防护，`isInRetryMenu = 1` 时虚拟按键返回 0，残留触摸事件在游戏模式下被正确清理。输入不是问题。
 
-### 第二轮排查：续关菜单逻辑
+### 第二关：续关菜单逻辑
 
 添加了诊断日志到 `Player.cpp`（`isInRetryMenu` 触发点）和 `AsciiManager.cpp`（续关菜单状态机）。
 
-用户提供的安卓日志中完全没有 `[retry]` 相关条目——这意味着 `isInRetryMenu = 1` **从未被执行**。
+然后，安卓日志中完全没有 `[retry]` 相关条目——这意味着 `isInRetryMenu = 1` **从未被执行**。
 
-### 第三轮排查：死亡流程追踪
+### 第三关：死亡流程追踪
 
 仔细追踪了 `Player::OnUpdate()` 的死亡流程：
 
@@ -81,7 +82,7 @@ if (livesRemaining > 0) {
     // 掉落普通 Power 道具
 } else {
     // 掉落 Full Power 道具
-    g_GameManager.extraLives = 255;  // 阻止分数续命
+    g_GameManager.extraLives = 255;  // 阻止分数奖残
 }
 
 // 30帧后, invulnerabilityTimer >= 30 时
@@ -93,20 +94,20 @@ if (livesRemaining <= 0) {
 }
 ```
 
-用户明确看到了 Full Power 道具掉落，说明在 `respawnTimer == 0` 时 `livesRemaining <= 0`，`extraLives` 被设为 `255`。
+我明确看到了 Full Power 道具掉落，说明在 `respawnTimer == 0` 时 `livesRemaining <= 0`，`extraLives` 被设为 `255`。
 
 但 30 帧后检查 `livesRemaining` 时，它居然变成了 `> 0`！这意味着在这 30 帧内，有什么东西给了玩家一条命。
 
-### 第四轮排查：谁增加了 livesRemaining？
+### 第四关：谁增加了 livesRemaining？
 
 搜索所有 `livesRemaining++` 的调用点，只有两个来源：
 
-1. **GameManager.cpp**：分数续命 — `if (extraLives >= 0 && score >= threshold)` → `livesRemaining++`
+1. **GameManager.cpp**：分数奖残 — `if (extraLives >= 0 && score >= threshold)` → `livesRemaining++`
 2. **ItemManager.cpp**：收集 1UP 道具 — 但死亡状态下无法收集道具
 
-分数续命是唯一可能的来源。但 `extraLives = 255` 应该阻止了它……
+分数奖残是唯一可能的来源。但 `extraLives = 255` 应该阻止了它……
 
-### 真相大白
+### STAGE CLEAR
 
 检查 `extraLives` 的类型定义：
 
@@ -128,13 +129,13 @@ typedef char i8;  // ← 这就是问题所在！
 在 x86 上：
 ```
 extraLives = 255 → (signed char)255 = -1
--1 >= 0 → false → 分数续命被正确阻止 ✅
+-1 >= 0 → false → 分数奖残被正确阻止 ✅
 ```
 
 在 ARM 上：
 ```
 extraLives = 255 → (unsigned char)255 = 255
-255 >= 0 → true → 分数续命检查通过！ ❌
+255 >= 0 → true → 分数奖残检查通过！ ❌
 ```
 
 ### Bug 的完整触发链
@@ -166,7 +167,7 @@ extraLives = 255 → (unsigned char)255 = 255
 
 ## 修复
 
-在 `GameManager.cpp` 的分数续命检查处添加显式的有符号类型转换：
+在 `GameManager.cpp` 的分数奖残检查处添加显式的有符号类型转换：
 
 ```cpp
 // 修复前
